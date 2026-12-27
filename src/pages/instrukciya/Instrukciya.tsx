@@ -4,6 +4,7 @@ import Header from '../../components/header/Header.tsx';
 import Footer from '../../components/footer/Footer.tsx';
 import styles from './Instrukciya.module.css';
 import {sendGoal} from '../../utils/metrika.ts';
+import {useSeo} from '../../seo/useSeo.ts';
 
 const handleDownload = () => {
     sendGoal('instrukciya_cta_download');
@@ -14,113 +15,9 @@ const handleDownload = () => {
 };
 
 const Instrukciya = () => {
+    useSeo('/instrukciya');
+
     useEffect(() => {
-        document.title = 'Инструкция SpeechShield: как установить и настроить — просто и по шагам';
-
-        const setMeta = (name: string, content: string, property?: boolean) => {
-            const attr = property ? 'property' : 'name';
-            let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-            if (!el) {
-                el = document.createElement('meta');
-                el.setAttribute(attr, name);
-                document.head.appendChild(el);
-            }
-            el.content = content;
-        };
-
-        setMeta('description', 'Простая пошаговая инструкция SpeechShield: как скачать, включить цензуру микрофона за 3 минуты и подключить OBS. Программа сама настроит задержку видео.');
-        setMeta('keywords', 'speechshield инструкция, как настроить цензуру стрима, заглушить мат на стриме, настройка obs виртуальный кабель, как пользоваться speechshield');
-        setMeta('og:title', 'Инструкция SpeechShield — просто и по шагам', true);
-        setMeta('og:description', 'Как скачать, включить цензуру микрофона и подключить OBS. Даже если вы никогда такого не настраивали.', true);
-        setMeta('og:image', 'https://speechshield.ru/og/instrukciya.jpg', true);
-        setMeta('og:image:secure_url', 'https://speechshield.ru/og/instrukciya.jpg', true);
-        setMeta('og:image:type', 'image/jpeg', true);
-        setMeta('og:image:width', '1102', true);
-        setMeta('og:image:height', '630', true);
-        setMeta('og:image:alt', 'Инструкция по установке и настройке SpeechShield', true);
-        setMeta('og:url', 'https://speechshield.ru/instrukciya', true);
-        setMeta('og:type', 'article', true);
-        setMeta('twitter:card', 'summary_large_image');
-        setMeta('twitter:image', 'https://speechshield.ru/og/instrukciya.jpg');
-
-        let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = 'canonical';
-            document.head.appendChild(canonical);
-        }
-        canonical.href = 'https://speechshield.ru/instrukciya';
-
-        const schemas = [
-            {
-                "@context": "https://schema.org",
-                "@type": "HowTo",
-                "name": "Как установить и настроить SpeechShield",
-                "description": "Простая инструкция: установка, цензура микрофона и подключение к OBS.",
-                "image": "https://speechshield.ru/og/instrukciya.jpg",
-                "totalTime": "PT10M",
-                "tool": [
-                    {"@type": "HowToTool", "name": "SpeechShield"},
-                    {"@type": "HowToTool", "name": "OBS Studio"},
-                    {"@type": "HowToTool", "name": "Виртуальный аудиокабель (VB-CABLE / Voicemeeter)"}
-                ],
-                "step": [
-                    {"@type": "HowToStep", "name": "Установить и пройти мастер", "text": "Скачайте установщик с сайта и запустите его. При первом запуске мастер проверит кабель, поможет выбрать микрофон и подключить OBS."},
-                    {"@type": "HowToStep", "name": "Включить защиту", "text": "Выберите «Что чистим» и отметьте, есть ли камера. Нажмите большую кнопку «Включить защиту»."},
-                    {"@type": "HowToStep", "name": "Поставить виртуальный кабель", "text": "Для стрима через OBS установите бесплатный VB-CABLE или Voicemeeter — программа найдёт его сама."},
-                    {"@type": "HowToStep", "name": "Подключить OBS", "text": "Включите WebSocket в OBS и нажмите «Подключить OBS». Программа сама создаст источник чистого голоса, заглушит микрофон и выставит задержку видео на сцену."}
-                ]
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "На каких системах работает SpeechShield?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "На Windows 10 и 11. При запуске программа просит разрешение Windows — это нужно для доступа к звуку."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Зачем нужна задержка и надо ли её настраивать вручную?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Программе нужно 1–2 секунды, чтобы распознать слово и заглушить его, поэтому звук идёт с небольшой задержкой. Чтобы картинка совпала со звуком, нажмите «Подключить OBS» — SpeechShield сам добавит задержку видео на сцену, вручную считать ничего не нужно."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Нужен ли виртуальный кабель?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Только для стрима через OBS. Чтобы просто проверить цензуру микрофона, кабель не нужен. Подойдёт любой бесплатный — VB-CABLE или Voicemeeter."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Чем платные планы лучше бесплатного?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Бесплатно — цензура микрофона до 20 часов в месяц. Платные планы убирают лимит часов, чистят весь звук ПК (игра, Discord) и обрабатывают готовые файлы."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Как активировать ключ?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "В программе откройте «Лицензия → Активировать лицензию», вставьте ключ из письма и нажмите «Активировать»."}
-                    }
-                ]
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://speechshield.ru/"},
-                    {"@type": "ListItem", "position": 2, "name": "Инструкция", "item": "https://speechshield.ru/instrukciya"}
-                ]
-            }
-        ];
-
-        const scriptEls: HTMLScriptElement[] = [];
-        schemas.forEach(schema => {
-            const script = document.createElement('script');
-            script.type = 'application/ld+json';
-            script.textContent = JSON.stringify(schema);
-            document.head.appendChild(script);
-            scriptEls.push(script);
-        });
-
         let sent50 = false, sent100 = false;
         const handleScroll = () => {
             const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
@@ -136,7 +33,6 @@ const Instrukciya = () => {
         window.addEventListener('scroll', handleScroll);
 
         return () => {
-            scriptEls.forEach(s => s.remove());
             window.removeEventListener('scroll', handleScroll);
         };
     }, []);

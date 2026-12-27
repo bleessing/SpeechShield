@@ -1,3 +1,4 @@
+import {useSeo} from '../../seo/useSeo.ts';
 import {Link} from 'react-router-dom';
 import styles from './Oferta.module.css';
 import Header from "../../components/header/Header.tsx";
@@ -19,6 +20,7 @@ const sections = [
 ];
 
 const Oferta = () => {
+    useSeo('/oferta');
     return (
         <div className={styles.page}>
             {/* Header */}

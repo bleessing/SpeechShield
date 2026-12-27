@@ -1,5 +1,5 @@
 import './App.css'
-import {BrowserRouter, Routes, Route, useLocation} from 'react-router-dom';
+import {Routes, Route, useLocation} from 'react-router-dom';
 import {lazy, Suspense, useEffect} from 'react';
 import Home from './pages/home/Home.tsx';
 
@@ -9,6 +9,7 @@ const Privacy = lazy(() => import('./pages/privacy/Privacy.tsx'));
 const Checkout = lazy(() => import('./pages/checkout/Checkout.tsx'));
 const CheckoutSuccess = lazy(() => import('./pages/checkout/CheckoutSuccess.tsx'));
 const ZapretkiTvicha = lazy(() => import('./pages/zapretki-tvicha/ZapretkiTvicha.tsx'));
+const NotFound = lazy(() => import('./pages/not-found/NotFound.tsx'));
 const Instrukciya = lazy(() => import('./pages/instrukciya/Instrukciya.tsx'));
 
 function ScrollToTop() {
@@ -19,9 +20,10 @@ function ScrollToTop() {
     return null;
 }
 
+// Роутер снаружи: в браузере BrowserRouter, при сборке страниц StaticRouter
 function App() {
     return (
-        <BrowserRouter>
+        <>
             <ScrollToTop/>
             <Suspense fallback={null}>
                 <Routes>
@@ -32,9 +34,10 @@ function App() {
                     <Route path="/checkout/success" element={<CheckoutSuccess/>}/>
                     <Route path="/zapretki-tvicha" element={<ZapretkiTvicha/>}/>
                     <Route path="/instrukciya" element={<Instrukciya/>}/>
+                    <Route path="*" element={<NotFound/>}/>
                 </Routes>
             </Suspense>
-        </BrowserRouter>
+        </>
     )
 }
 

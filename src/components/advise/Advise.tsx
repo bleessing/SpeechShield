@@ -26,8 +26,9 @@ const Advise = () => {
                         <div className={styles.card} data-variant={'green'}>
                             <h2 className={styles.card_title}>Решение</h2>
                             <p className={styles.card_description}>
-                                <strong>SpeechShield </strong>
-                                SpeechShield автоматически обнаруживает и&nbsp;заглушает запретки в&nbsp;реальном времени. Приложение работает с&nbsp;OBS&nbsp;&mdash; стримьте спокойно на&nbsp;Twitch и&nbsp;YouTube без риска бана.</p>
+                                <strong>SpeechShield</strong> сам находит запретки в&nbsp;вашей речи и&nbsp;глушит их
+                                до&nbsp;того, как услышат зрители. Работает с&nbsp;OBS&nbsp;&mdash; для стримов
+                                на&nbsp;Twitch и&nbsp;YouTube.</p>
                             <img className={styles.card_image} src={card2} alt="SpeechShield — решение для фильтрации запреток"/>
                             <div className={styles.card_label1} data-variant={'green'}>
                                 <p className={styles.label1_text}>*#@!$%&</p>

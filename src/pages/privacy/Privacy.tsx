@@ -1,3 +1,4 @@
+import {useSeo} from '../../seo/useSeo.ts';
 import styles from './Privacy.module.css';
 
 import Header from "../../components/header/Header.tsx";
@@ -23,6 +24,7 @@ const sections = [
 // ]
 
 const Privacy = () => {
+    useSeo('/privacy');
     return (
         <div className={styles.page}>
             <Header/>

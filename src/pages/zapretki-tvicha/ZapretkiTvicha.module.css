@@ -81,40 +81,6 @@
 }
 
 /* Содержание */
-.toc {
-    background: rgba(231, 229, 254, 0.4);
-    border: 1px solid rgba(114, 73, 225, 0.2);
-    border-radius: 16px;
-    padding: 24px 32px;
-    margin-bottom: 48px;
-}
-
-.toc_title {
-    font-family: "Jura", sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-    margin: 0 0 12px;
-    color: rgba(69, 59, 108, 1);
-}
-
-.toc_list {
-    margin: 0;
-    padding-left: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.toc_list a {
-    color: rgba(114, 73, 225, 1);
-    text-decoration: none;
-    font-size: 15px;
-}
-
-.toc_list a:hover {
-    text-decoration: underline;
-}
-
 /* Секции */
 section {
     margin-bottom: 16px;
@@ -125,64 +91,7 @@ section p {
 }
 
 /* Категории запреток */
-.category {
-    border: 1px solid rgba(114, 73, 225, 0.15);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 16px;
-    background: rgba(245, 242, 245, 0.5);
-}
-
-.severity_badge {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 12px;
-}
-
-.severity_badge[data-level="medium"] {
-    background: rgba(255, 193, 7, 0.15);
-    color: #b8860b;
-}
-
-.severity_badge[data-level="high"] {
-    background: rgba(255, 152, 0, 0.15);
-    color: #e65100;
-}
-
-.severity_badge[data-level="critical"] {
-    background: rgba(244, 67, 54, 0.12);
-    color: #c62828;
-}
-
 /* Details/Summary */
-.details {
-    margin-top: 12px;
-}
-
-.summary {
-    cursor: pointer;
-    font-weight: 500;
-    color: rgba(114, 73, 225, 1);
-    font-size: 15px;
-    padding: 8px 0;
-    list-style: none;
-}
-
-.summary::before {
-    content: "▸ ";
-}
-
-.details[open] .summary::before {
-    content: "▾ ";
-}
-
-.summary::-webkit-details-marker {
-    display: none;
-}
-
 .word_list {
     list-style: none;
     padding: 12px 0 0;
@@ -200,136 +109,10 @@ section p {
     font-family: "Inter", sans-serif;
 }
 
-.details_note {
-    font-size: 13px;
-    color: rgba(100, 85, 150, 1);
-    margin-top: 12px;
-}
-
 /* Статистика */
-.stats_grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 32px;
-}
-
-.stat_card {
-    text-align: center;
-    padding: 20px 12px;
-    border: 1px solid rgba(114, 73, 225, 0.2);
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(231, 229, 254, 0.5) 0%, rgba(245, 242, 245, 1) 100%);
-}
-
-.stat_number {
-    display: block;
-    font-family: "Jura", sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: rgba(114, 73, 225, 1);
-}
-
-.stat_label {
-    font-size: 13px;
-    color: rgba(100, 85, 150, 1);
-}
-
 /* Методы обнаружения */
-.method_card {
-    border-left: 3px solid rgba(114, 73, 225, 0.4);
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    background: rgba(245, 242, 245, 0.5);
-    border-radius: 0 12px 12px 0;
-}
-
 /* Санкции */
-.sanction_timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 24px 0;
-}
-
-.sanction_step {
-    padding: 20px 24px;
-    border-radius: 16px;
-    border-left: 4px solid;
-}
-
-.sanction_step[data-level="low"] {
-    border-color: #ffc107;
-    background: rgba(255, 193, 7, 0.06);
-}
-
-.sanction_step[data-level="medium"] {
-    border-color: #ff9800;
-    background: rgba(255, 152, 0, 0.06);
-}
-
-.sanction_step[data-level="high"] {
-    border-color: #f44336;
-    background: rgba(244, 67, 54, 0.06);
-}
-
-.sanction_step[data-level="special"] {
-    border-color: rgba(114, 73, 225, 1);
-    background: rgba(114, 73, 225, 0.06);
-}
-
-.sanction_duration {
-    font-size: 14px;
-    font-weight: 600;
-    color: rgba(100, 85, 150, 1);
-    margin: 0 0 8px;
-}
-
-.appeal_block {
-    background: rgba(231, 229, 254, 0.3);
-    border: 1px solid rgba(114, 73, 225, 0.15);
-    border-radius: 16px;
-    padding: 24px;
-    margin-top: 24px;
-}
-
 /* Способы защиты */
-.protection_list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-top: 24px;
-}
-
-.protection_item {
-    display: flex;
-    gap: 20px;
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid rgba(114, 73, 225, 0.1);
-    background: rgba(245, 242, 245, 0.5);
-}
-
-.protection_highlight {
-    border: 2px solid rgba(114, 73, 225, 0.6);
-    background: linear-gradient(135deg, rgba(231, 229, 254, 0.4) 0%, rgba(245, 242, 245, 1) 100%);
-}
-
-.protection_number {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(114, 73, 225, 1);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Jura", sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-}
-
 /* CTA секция */
 .cta_section {
     background: linear-gradient(135deg, rgba(231, 229, 254, 0.5) 0%, rgba(245, 242, 245, 1) 100%);
@@ -342,35 +125,6 @@ section p {
 
 .cta_section .h2 {
     margin-top: 0;
-}
-
-.features_grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin: 24px 0;
-    text-align: left;
-}
-
-.feature_item {
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(114, 73, 225, 0.1);
-    background: rgba(255, 255, 255, 0.7);
-}
-
-.feature_item strong {
-    display: block;
-    font-family: "Jura", sans-serif;
-    font-size: 16px;
-    color: rgba(114, 73, 225, 1);
-    margin-bottom: 4px;
-}
-
-.feature_item p {
-    font-size: 14px;
-    margin: 0;
-    color: rgba(69, 59, 108, 0.8);
 }
 
 .cta_button {
@@ -398,39 +152,6 @@ section p {
 }
 
 /* Другие платформы */
-.platforms_grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.platform_card {
-    padding: 20px;
-    border: 1px solid rgba(114, 73, 225, 0.15);
-    border-radius: 16px;
-    background: rgba(245, 242, 245, 0.5);
-}
-
-.platform_card strong {
-    font-family: "Jura", sans-serif;
-    font-size: 20px;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.platform_card p {
-    font-size: 14px;
-    margin: 0 0 12px;
-}
-
-.coming_soon {
-    font-size: 12px;
-    color: rgba(114, 73, 225, 1);
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
 /* FAQ */
 .faq_item {
     border: 1px solid rgba(114, 73, 225, 0.12);
@@ -470,41 +191,6 @@ section p {
 }
 
 /* Финальный CTA */
-.final_cta {
-    text-align: center;
-    padding: 60px 40px;
-    background: linear-gradient(135deg, rgba(114, 73, 225, 0.1) 0%, rgba(231, 229, 254, 0.5) 100%);
-    border-radius: 24px;
-    margin-top: 56px;
-}
-
-.final_cta .h2 {
-    margin-top: 0;
-}
-
-.final_cta p {
-    color: rgba(100, 85, 150, 1);
-    margin-bottom: 24px;
-}
-
-.cta_button_large {
-    background: linear-gradient(97.99deg, #7C56E3 12.72%, #42209E 100%);
-    color: white;
-    border: none;
-    border-radius: 50px;
-    padding: 18px 40px;
-    font-family: "Inter", sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cta_button_large:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(114, 73, 225, 0.4);
-}
-
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
     .article {
@@ -534,63 +220,8 @@ section p {
         gap: 4px;
     }
 
-    .toc {
-        padding: 16px 20px;
-    }
-
-    .toc_list {
-        padding-left: 16px;
-    }
-
-    .stats_grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .stat_number {
-        font-size: 28px;
-    }
-
-    .features_grid {
-        grid-template-columns: 1fr;
-    }
-
-    .platforms_grid {
-        grid-template-columns: 1fr;
-    }
-
-    .protection_item {
-        flex-direction: column;
-        gap: 12px;
-    }
-
     .cta_section {
         padding: 24px 16px;
-    }
-
-    .final_cta {
-        padding: 40px 16px;
-    }
-
-    .cta_button_large {
-        padding: 16px 24px;
-        font-size: 16px;
-    }
-
-    .category {
-        padding: 16px;
-    }
-
-    .method_card {
-        padding: 12px 16px;
-    }
-
-    .sanction_step {
-        padding: 16px;
-    }
-
-    .appeal_block {
-        padding: 16px;
     }
 
     .word_list {
@@ -600,5 +231,194 @@ section p {
     .word_list li {
         font-size: 13px;
         padding: 3px 10px;
+    }
+}
+
+/* ===== Проверка слова ===== */
+.checker {
+    margin: 32px 0 0;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid rgba(114, 73, 225, 0.3);
+    border-radius: 24px;
+}
+
+.checker_title {
+    font-family: "Jura", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.checker_form {
+    display: flex;
+    gap: 12px;
+}
+
+.checker_input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    font-size: 17px;
+    color: rgba(69, 59, 108, 1);
+    background: #fff;
+    border: 1px solid rgba(100, 85, 150, 0.7);
+    border-radius: 14px;
+}
+
+.checker_input:focus-visible {
+    outline: 3px solid rgba(114, 73, 225, 0.35);
+    border-color: rgba(114, 73, 225, 1);
+}
+
+.checker_button {
+    padding: 14px 26px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(97, 61, 192, 1);
+    border-radius: 14px;
+}
+
+.checker_button:hover {
+    background: rgba(83, 51, 168, 1);
+}
+
+.checker_examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 15px;
+}
+
+.checker_examples button {
+    padding: 5px 14px;
+    color: rgba(83, 51, 168, 1);
+    background: rgba(114, 73, 225, 0.1);
+    border-radius: 99px;
+}
+
+.checker_examples button:hover {
+    background: rgba(114, 73, 225, 0.2);
+}
+
+.verdict {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: rgba(114, 73, 225, 0.08);
+}
+
+.verdict[data-level="ban"] {
+    background: #fde8ec;
+    color: #8f1230;
+}
+
+.verdict[data-level="context"] {
+    background: #fdf0d2;
+    color: #6b4700;
+}
+
+/* ===== Список ===== */
+.level {
+    margin-top: 20px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 20px;
+}
+
+.group {
+    margin-top: 16px;
+}
+
+.level .h3 {
+    margin-top: 0;
+}
+
+.verdict p {
+    margin: 4px 0 0;
+}
+
+.group h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.level .h3::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: rgba(100, 85, 150, 1);
+}
+
+.level[data-level="ban"] .h3::before {
+    background: #c21f45;
+}
+
+.level[data-level="context"] .h3::before {
+    background: #d08a00;
+}
+
+.plain_list {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0;
+    padding-left: 22px;
+}
+
+ul.plain_list li {
+    list-style: disc;
+}
+
+ol.plain_list li {
+    list-style: decimal;
+}
+
+.cases {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cases li {
+    padding: 18px 22px;
+    background: #fff;
+    border-radius: 16px;
+}
+
+.cases li p {
+    margin: 6px 0 0;
+}
+
+.source {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.article p a, .article li a {
+    color: rgba(97, 61, 192, 1);
+    text-decoration: underline;
+}
+
+.article section p + p {
+    margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+    .checker {
+        padding: 20px 16px;
+    }
+
+    .checker_form {
+        flex-direction: column;
+    }
+
+    .level {
+        padding: 20px 16px;
     }
 }

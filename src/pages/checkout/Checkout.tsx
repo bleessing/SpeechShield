@@ -1,3 +1,4 @@
+import {useSeo} from '../../seo/useSeo.ts';
 import {useState, useMemo} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 import styles from './Checkout.module.css';
@@ -39,6 +40,7 @@ const plans: Record<string, PlanData> = {
 };
 
 const Checkout = () => {
+    useSeo('/checkout');
     useNoindex();
     const [searchParams] = useSearchParams();
     const planKey = searchParams.get('plan') || 'standard';

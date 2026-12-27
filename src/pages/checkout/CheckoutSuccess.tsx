@@ -1,3 +1,4 @@
+import {useSeo} from '../../seo/useSeo.ts';
 import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
 import styles from './CheckoutSuccess.module.css';
@@ -14,6 +15,7 @@ const POLL_INTERVAL = 5000;
 const MAX_POLLS = 60; // 5 минут максимум
 
 const CheckoutSuccess = () => {
+    useSeo('/checkout');
     useNoindex();
     const [status, setStatus] = useState<'loading' | 'succeeded' | 'pending' | 'canceled' | 'error'>('loading');
     const [planType, setPlanType] = useState('');

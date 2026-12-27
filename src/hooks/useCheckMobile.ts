@@ -1,20 +1,12 @@
-import {useEffect, useState} from "react";
+import {useSyncExternalStore} from "react";
 
-const useCheckMobileScreen = () => {
-    const [width, setWidth] = useState(window.innerWidth);
+const subscribe = (onChange: () => void) => {
+    window.addEventListener('resize', onChange);
+    return () => window.removeEventListener('resize', onChange);
+};
 
-    const handleResize = () => {
-        setWidth(window.innerWidth);
-    }
-
-    useEffect(() => {
-        window.addEventListener('resize', handleResize);
-        return () => {
-            window.removeEventListener('resize', handleResize);
-        }
-    }, [])
-    return {
-        isMobile: width <= 768,
-    }
-}
+const useCheckMobileScreen = () => ({
+    // Готовые страницы собираются без окна: там считаем, что экран широкий
+    isMobile: useSyncExternalStore(subscribe, () => window.innerWidth <= 768, () => false),
+});
 export default useCheckMobileScreen;
