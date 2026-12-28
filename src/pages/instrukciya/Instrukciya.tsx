@@ -1,10 +1,10 @@
-import {useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import Header from '../../components/header/Header.tsx';
 import Footer from '../../components/footer/Footer.tsx';
 import styles from './Instrukciya.module.css';
 import {sendGoal} from '../../utils/metrika.ts';
 import {useSeo} from '../../seo/useSeo.ts';
+import {useScrollGoals} from '../../hooks/useScrollGoals.ts';
 
 const handleDownload = () => {
     sendGoal('instrukciya_cta_download');
@@ -17,25 +17,7 @@ const handleDownload = () => {
 const Instrukciya = () => {
     useSeo('/instrukciya');
 
-    useEffect(() => {
-        let sent50 = false, sent100 = false;
-        const handleScroll = () => {
-            const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-            if (scrolled >= 0.5 && !sent50) {
-                sent50 = true;
-                sendGoal('instrukciya_scroll_50');
-            }
-            if (scrolled >= 0.95 && !sent100) {
-                sent100 = true;
-                sendGoal('instrukciya_scroll_100');
-            }
-        };
-        window.addEventListener('scroll', handleScroll);
-
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
+    useScrollGoals('instrukciya');
 
     return (
         <div className={styles.page}>

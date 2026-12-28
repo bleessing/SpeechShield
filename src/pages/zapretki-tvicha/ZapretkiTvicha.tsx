@@ -1,8 +1,8 @@
-import {useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import Header from '../../components/header/Header.tsx';
 import Footer from '../../components/footer/Footer.tsx';
 import {useSeo} from '../../seo/useSeo.ts';
+import {useScrollGoals} from '../../hooks/useScrollGoals.ts';
 import {sendGoal} from '../../utils/metrika.ts';
 import {CASES, FAQ, SPORNYE} from './faq.ts';
 import {type Level, LEVELS, WORDS} from './words.ts';
@@ -39,22 +39,7 @@ const Download = ({text}: { text: string }) => (
 const ZapretkiTvicha = () => {
     useSeo('/zapretki-tvicha');
 
-    useEffect(() => {
-        let sent50 = false, sent100 = false;
-        const handleScroll = () => {
-            const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-            if (scrolled >= 0.5 && !sent50) {
-                sent50 = true;
-                sendGoal('zapretki_scroll_50');
-            }
-            if (scrolled >= 0.95 && !sent100) {
-                sent100 = true;
-                sendGoal('zapretki_scroll_100');
-            }
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    useScrollGoals('zapretki');
 
     return (
         <div className={styles.page}>

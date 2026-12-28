@@ -1,3 +1,4 @@
+import {HOME_FAQ} from '../components/faq/homeFaq.ts';
 import {FAQ, SPORNYE} from '../pages/zapretki-tvicha/faq.ts';
 
 export const SITE = 'https://speechshield.ru';
@@ -31,7 +32,7 @@ export const PAGES: Record<string, PageSeo> = {
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
                 "name": "SpeechShield",
-                "description": "Приложение для Windows, которое автоматически фильтрует запретки на стриме через OBS в реальном времени. Защита канала на Twitch и YouTube от бана за мат.",
+                "description": "Приложение для Windows, которое автоматически фильтрует запретки на стриме через OBS в реальном времени. Помогает не получить бан за случайное слово на Twitch и YouTube.",
                 "url": "https://speechshield.ru/",
                 "applicationCategory": "MultimediaApplication",
                 "operatingSystem": "Windows",
@@ -41,36 +42,7 @@ export const PAGES: Record<string, PageSeo> = {
                     {"@type": "Offer", "price": "499", "priceCurrency": "RUB", "name": "Pro", "description": "Для профессионалов и студий"}
                 ]
             },
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Как SpeechShield защищает стрим от запреток?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "SpeechShield использует AI-распознавание речи для обнаружения и автоматического заглушения запреток в реальном времени. Приложение интегрируется с OBS и работает незаметно для зрителей."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "SpeechShield работает с Twitch и YouTube?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Да, SpeechShield работает с любой стриминговой платформой — Twitch, YouTube, Discord и другими, так как фильтрация происходит на уровне OBS до отправки аудио."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Есть ли бесплатный тариф?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Да, бесплатный тариф включает 20 часов фильтрации в месяц — достаточно, чтобы попробовать и оценить работу программы."
-                        }
-                    }
-                ]
-            }
+            faq(HOME_FAQ),
         ],
     },
     '/instrukciya': {
@@ -108,7 +80,7 @@ export const PAGES: Record<string, PageSeo> = {
                     {
                         "@type": "Question",
                         "name": "Зачем нужна задержка и надо ли её настраивать вручную?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Программе нужно 1–2 секунды, чтобы распознать слово и заглушить его, поэтому звук идёт с небольшой задержкой. Чтобы картинка совпала со звуком, нажмите «Подключить OBS» — SpeechShield сам добавит задержку видео на сцену, вручную считать ничего не нужно."}
+                        "acceptedAnswer": {"@type": "Answer", "text": "Программе нужно около 3 секунд, чтобы распознать слово и заглушить его, поэтому звук идёт с небольшой задержкой. Чтобы картинка совпала со звуком, нажмите «Подключить OBS» — SpeechShield сам добавит задержку видео на сцену, вручную считать ничего не нужно."}
                     },
                     {
                         "@type": "Question",

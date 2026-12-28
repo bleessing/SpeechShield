@@ -141,6 +141,12 @@
     font-weight: 600;
 }
 
+@media (max-width: 1420px) {
+    .container {
+        padding: 0 16px;
+    }
+}
+
 /* Мобильные */
 @media (max-width: 768px) {
     .container {

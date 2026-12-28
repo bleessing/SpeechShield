@@ -13,7 +13,7 @@ const Advise = () => {
                     <div className={styles.cards}>
                         <div className={styles.card} data-variant={'red'}>
                             <h2 className={styles.card_title}>Проблема</h2>
-                            <p className={styles.card_description}>Одна случайная запретка в&nbsp;прямом эфире на&nbsp;Twitch или YouTube стоит вам монетизации, партнёрств и&nbsp;репутации. Ловить каждое слово невозможно, а&nbsp;бан за&nbsp;мат приходит мгновенно.</p>
+                            <p className={styles.card_description}>Одно оскорбительное слово в&nbsp;прямом эфире может стоить канала, даже если вырвалось случайно. Следить за&nbsp;каждым словом в&nbsp;разгар игры невозможно, а&nbsp;вернуть сказанное уже нельзя.</p>
                             <img className={styles.card_image} src={card1} alt="Проблема запреток на стриме — риск бана"/>
                             <div className={styles.card_label1} data-variant={'red'}>
                                 <p className={styles.label1_text}>*#@!$%&</p>

@@ -105,6 +105,24 @@
     color: rgba(69, 59, 108, 1);
 }
 
+/* Ноутбуки и планшеты: колонки делят ширину поровну */
+@media (max-width: 1420px) {
+    .section_wrapper,
+    .section_right {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .section_left {
+        width: 100%;
+        background-size: cover;
+    }
+
+    .card_item {
+        min-width: 0;
+    }
+}
+
 /* Мобильные */
 @media (max-width: 768px) {
     .container {

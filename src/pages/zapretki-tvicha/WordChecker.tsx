@@ -26,7 +26,7 @@ const WordChecker = () => {
             <h2 id="checker-title" className={styles.checker_title}>Проверить слово</h2>
             <form className={styles.checker_form} onSubmit={submit}>
                 <input
-                    className={styles.checker_input}
+                    className={`${styles.checker_input} ym-disable-keys`}
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Введите слово"

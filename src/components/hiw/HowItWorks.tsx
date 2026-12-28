@@ -24,7 +24,7 @@ const HowItWorks = () => {
         {
             id: '3',
             title: 'Шаг 3',
-            description: 'Нажимаете «Старт» перед стримом',
+            description: 'Нажимаете «Включить защиту» перед стримом',
             color: 'purple',
         }
     ];

@@ -57,7 +57,7 @@ const Feedback = () => {
                     и полезнее — мы читаем каждое сообщение</p>
                 <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
                     <input
-                        className={styles.input}
+                        className={`${styles.input} ym-disable-keys`}
                         type="email"
                         placeholder={'Почта'}
                         aria-invalid={!!errors.email}
@@ -71,10 +71,10 @@ const Feedback = () => {
                     />
                     {errors.email && <p className={styles.field_error}>{errors.email.message}</p>}
 
-                    <input className={styles.input} placeholder={'@Телеграм'} {...register('telegram')}/>
+                    <input className={`${styles.input} ym-disable-keys`} placeholder={'@Телеграм'} {...register('telegram')}/>
 
                     <textarea
-                        className={styles.textarea}
+                        className={`${styles.textarea} ym-disable-keys`}
                         placeholder={'Ваши пожелания и предложения'}
                         aria-invalid={!!errors.wishes}
                         {...register('wishes', {
@@ -87,7 +87,7 @@ const Feedback = () => {
 
                     {/* honeypot: скрыт от людей, боты заполняют */}
                     <input
-                        className={styles.honeypot}
+                        className={`${styles.honeypot} ym-disable-keys`}
                         type="text"
                         tabIndex={-1}
                         autoComplete="off"

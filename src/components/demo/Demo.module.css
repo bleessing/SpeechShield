@@ -1,0 +1,139 @@
+.container {
+    scroll-margin-top: 90px;
+}
+
+.title {
+    font-family: "Jura", sans-serif;
+    font-size: 44px;
+    font-weight: 600;
+    color: rgba(69, 59, 108, 1);
+    margin-bottom: 40px;
+}
+
+.title strong {
+    color: rgba(114, 73, 225, 1);
+}
+
+.tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.track {
+    --accent: rgba(241, 40, 29, 1);
+    background: #fff;
+    border: 1px solid rgba(114, 73, 225, 0.25);
+    border-radius: 30px;
+    padding: 30px;
+    color: rgba(69, 59, 108, 1);
+}
+
+.track[data-variant="after"] {
+    --accent: rgba(4, 135, 57, 1);
+}
+
+.track_title {
+    font-family: "Jura", sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.phrase {
+    font-size: 18px;
+    margin: 12px 0 24px;
+}
+
+.word {
+    background: none;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(114, 73, 225, 1);
+    color: #fff;
+}
+
+.play:hover {
+    background: rgba(69, 59, 108, 1);
+}
+
+.play:focus-visible {
+    outline: 3px solid rgba(114, 73, 225, 0.4);
+    outline-offset: 2px;
+}
+
+.wave {
+    flex: 1;
+    min-width: 0;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.wave span {
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(114, 73, 225, 0.3);
+}
+
+.wave span[data-played="true"] {
+    background: rgba(114, 73, 225, 1);
+}
+
+.wave span[data-word="true"] {
+    background: var(--accent);
+}
+
+.note {
+    margin-top: 16px;
+    font-size: 15px;
+    color: rgba(69, 59, 108, 0.8);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .tracks {
+        grid-template-columns: 1fr;
+    }
+
+    .track {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .track_title {
+        font-size: 20px;
+    }
+
+    .phrase {
+        font-size: 16px;
+    }
+
+    .player {
+        gap: 12px;
+    }
+}

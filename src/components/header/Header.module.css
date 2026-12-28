@@ -88,6 +88,20 @@
     display: none;
 }
 
+/* Ноутбуки: шапка не шире окна */
+@media (max-width: 1420px) {
+    .header {
+        width: calc(100% - 32px);
+        right: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .menu_list {
+        gap: 20px;
+    }
+}
+
 /* Мобильные */
 @media (max-width: 768px) {
     .header {

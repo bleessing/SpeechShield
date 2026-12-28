@@ -144,7 +144,7 @@ const Checkout = () => {
                         Email
                         <input
                             type="email"
-                            className={styles.input}
+                            className={`${styles.input} ym-disable-keys`}
                             placeholder="your@email.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}

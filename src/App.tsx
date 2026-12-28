@@ -15,7 +15,7 @@ const Instrukciya = lazy(() => import('./pages/instrukciya/Instrukciya.tsx'));
 function ScrollToTop() {
     const {pathname} = useLocation();
     useEffect(() => {
-        window.scrollTo(0, 0);
+        window.scrollTo({top: 0, behavior: 'instant'});   // плавная прокрутка ложно засчитывала дочитывание
     }, [pathname]);
     return null;
 }
