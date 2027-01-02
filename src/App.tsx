@@ -10,13 +10,26 @@ const Checkout = lazy(() => import('./pages/checkout/Checkout.tsx'));
 const CheckoutSuccess = lazy(() => import('./pages/checkout/CheckoutSuccess.tsx'));
 const ZapretkiTvicha = lazy(() => import('./pages/zapretki-tvicha/ZapretkiTvicha.tsx'));
 const NotFound = lazy(() => import('./pages/not-found/NotFound.tsx'));
+const MikrofonObs = lazy(() => import('./pages/mikrofon-obs/MikrofonObs.tsx'));
+const ZvukCenzury = lazy(() => import('./pages/zvuk-cenzury/ZvukCenzury.tsx'));
 const Instrukciya = lazy(() => import('./pages/instrukciya/Instrukciya.tsx'));
 
 function ScrollToTop() {
-    const {pathname} = useLocation();
+    const {pathname, hash} = useLocation();
     useEffect(() => {
-        window.scrollTo({top: 0, behavior: 'instant'});   // плавная прокрутка ложно засчитывала дочитывание
-    }, [pathname]);
+        if (!hash) {
+            window.scrollTo({top: 0, behavior: 'instant'});   // плавная прокрутка ложно засчитывала дочитывание
+            return;
+        }
+        // Страница из отдельного файла появляется не сразу: ждём раздел до двух секунд
+        let tries = 20;
+        const timer = setInterval(() => {
+            const target = document.getElementById(hash.slice(1));
+            target?.scrollIntoView({behavior: 'instant'});
+            if (target || --tries === 0) clearInterval(timer);
+        }, 100);
+        return () => clearInterval(timer);
+    }, [pathname, hash]);
     return null;
 }
 
@@ -34,6 +47,8 @@ function App() {
                     <Route path="/checkout/success" element={<CheckoutSuccess/>}/>
                     <Route path="/zapretki-tvicha" element={<ZapretkiTvicha/>}/>
                     <Route path="/instrukciya" element={<Instrukciya/>}/>
+                    <Route path="/mikrofon-obs" element={<MikrofonObs/>}/>
+                    <Route path="/zvuk-cenzury" element={<ZvukCenzury/>}/>
                     <Route path="*" element={<NotFound/>}/>
                 </Routes>
             </Suspense>

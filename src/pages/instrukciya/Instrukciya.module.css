@@ -5,6 +5,8 @@
 }
 
 .article {
+    width: 100%;
+    box-sizing: border-box;
     max-width: 820px;
     margin: 100px auto 0;
     padding: 0 20px 80px;
@@ -570,5 +572,57 @@ section p {
     .cta_button_large {
         padding: 16px 24px;
         font-size: 16px;
+    }
+}
+
+/* Кнопка «отправить на компьютер» на телефоне */
+.send_button {
+    display: block;
+    margin: 12px auto 0;
+    padding: 12px 20px;
+    border: 1px solid rgba(114, 73, 225, 0.4);
+    border-radius: 50px;
+    background: white;
+    color: rgba(114, 73, 225, 1);
+    font: 500 16px "Inter", sans-serif;
+    cursor: pointer;
+}
+
+.table_wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(114, 73, 225, 0.15);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* На телефоне каждая строка таблицы становится карточкой */
+@media (max-width: 600px) {
+    .table thead {
+        display: none;
+    }
+
+    .table tr {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(114, 73, 225, 0.15);
+    }
+
+    .table td {
+        display: block;
+        padding: 2px 0;
+        border: none;
     }
 }

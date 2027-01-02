@@ -8,10 +8,10 @@ import useCheckMobileScreen from "../../hooks/useCheckMobile.ts";
 const Footer = () => {
     const {isMobile} = useCheckMobileScreen()
     const items = [
-        { id: 1, title: "О нас", href: "#banner" },
-        { id: 2, title: "Преимущества", href: "#robot" },
-        { id: 3, title: "Тарифы", href: "#payments" },
-        { id: 4, title: "Поддержка", href: "#feedback" },
+        { id: 1, title: "О нас", href: "/#banner" },
+        { id: 2, title: "Преимущества", href: "/#robot" },
+        { id: 3, title: "Тарифы", href: "/#payments" },
+        { id: 4, title: "Поддержка", href: "/#feedback" },
 
     ];
     return (
@@ -25,7 +25,7 @@ const Footer = () => {
                             <ul className={styles.menu_list}>
                                 {items.map((item) => (
                                     <li key={item.id} className={styles.list_item}>
-                                        <a href={item.href}>{item.title}</a>
+                                        <Link to={item.href}>{item.title}</Link>
                                     </li>
                                 ))}
                                 <li className={styles.list_item}>
@@ -33,6 +33,12 @@ const Footer = () => {
                                 </li>
                                 <li className={styles.list_item}>
                                     <Link to="/privacy">Конфиденциальность</Link>
+                                </li>
+                                <li className={styles.list_item}>
+                                    <Link to="/mikrofon-obs">Микрофон в OBS</Link>
+                                </li>
+                                <li className={styles.list_item}>
+                                    <Link to="/zvuk-cenzury">Звуки цензуры</Link>
                                 </li>
                                 <li className={styles.list_item}>
                                     <Link to="/zapretki-tvicha">Запретки Twitch</Link>
@@ -60,7 +66,7 @@ const Footer = () => {
                         <ul className={styles.menu_list}>
                             {items.map((item) => (
                                 <li key={item.id} className={styles.list_item}>
-                                    <a href={item.href}>{item.title}</a>
+                                    <Link to={item.href}>{item.title}</Link>
                                 </li>
                             ))}
                             <li className={styles.list_item}>
@@ -69,8 +75,19 @@ const Footer = () => {
                             <li className={styles.list_item}>
                                 <Link to="/privacy">Конфиденциальность</Link>
                             </li>
+                        </ul>
+                        <ul className={styles.menu_list}>
+                            <li className={styles.list_item}>
+                                <Link to="/mikrofon-obs">Микрофон в OBS</Link>
+                            </li>
+                            <li className={styles.list_item}>
+                                <Link to="/zvuk-cenzury">Звуки цензуры</Link>
+                            </li>
                             <li className={styles.list_item}>
                                 <Link to="/zapretki-tvicha">Запретки Twitch</Link>
+                            </li>
+                            <li className={styles.list_item}>
+                                <Link to="/instrukciya">Инструкция</Link>
                             </li>
                         </ul>
 
@@ -93,7 +110,7 @@ const Footer = () => {
                         </div>
 
                 </div>}
-<p className={styles.additional}>© 2026 SpeechShield. Все права защищены.</p>
+<p className={styles.additional}>© 2027 SpeechShield. Все права защищены.</p>
             </div>
         </div>
     );

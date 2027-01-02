@@ -1,5 +1,7 @@
 import {HOME_FAQ} from '../components/faq/homeFaq.ts';
 import {GUIDE_FAQ} from '../pages/instrukciya/faq.ts';
+import {MIC_FAQ} from '../pages/mikrofon-obs/faq.ts';
+import {SOUND_FAQ} from '../pages/zvuk-cenzury/sounds.ts';
 import {FAQ, SPORNYE} from '../pages/zapretki-tvicha/faq.ts';
 
 export const SITE = 'https://speechshield.ru';
@@ -87,6 +89,42 @@ export const PAGES: Record<string, PageSeo> = {
             },
             faq([...SPORNYE, ...FAQ]),
             crumbs('Запретки Твича', '/zapretki-tvicha'),
+        ],
+    },
+    '/mikrofon-obs': {
+        title: 'Как настроить микрофон в OBS для стрима: звук и фильтры',
+        description: 'Настройка микрофона в OBS по шагам: как добавить, сделать громче, убрать шум и эхо, что делать, если не слышно. И как автоматически запикивать мат на стриме.',
+        type: 'article',
+        schemas: [
+            {
+                '@context': 'https://schema.org', '@type': 'Article',
+                headline: 'Как настроить микрофон в OBS для стрима: звук и фильтры',
+                image: `${SITE}/og/speechshield.jpg`,
+                author: {'@type': 'Organization', name: 'SpeechShield', url: SITE},
+                publisher: {'@type': 'Organization', name: 'SpeechShield', logo: {'@type': 'ImageObject', url: `${SITE}/siteLogo.svg`}},
+                datePublished: '2027-01-02', dateModified: '2027-01-02',
+                mainEntityOfPage: `${SITE}/mikrofon-obs`,
+            },
+            faq(MIC_FAQ),
+            crumbs('Микрофон в OBS', '/mikrofon-obs'),
+        ],
+    },
+    '/zvuk-cenzury': {
+        title: 'Звук цензуры: скачать и слушать бип для запикивания мата',
+        description: '20 звуков цензуры для мата: бип, кря, дельфин, мяу. Слушайте онлайн и скачивайте в MP3 и WAV бесплатно, без авторских прав. Для монтажа и стримов.',
+        type: 'article',
+        schemas: [
+            {
+                '@context': 'https://schema.org', '@type': 'Article',
+                headline: 'Звук цензуры: скачать и слушать бип для запикивания мата',
+                image: `${SITE}/og/speechshield.jpg`,
+                author: {'@type': 'Organization', name: 'SpeechShield', url: SITE},
+                publisher: {'@type': 'Organization', name: 'SpeechShield', logo: {'@type': 'ImageObject', url: `${SITE}/siteLogo.svg`}},
+                datePublished: '2027-01-02', dateModified: '2027-01-02',
+                mainEntityOfPage: `${SITE}/zvuk-cenzury`,
+            },
+            faq(SOUND_FAQ),
+            crumbs('Звук цензуры', '/zvuk-cenzury'),
         ],
     },
     '/oferta': {title: 'Публичная оферта | SpeechShield', description: 'Условия использования и оплаты SpeechShield.'},

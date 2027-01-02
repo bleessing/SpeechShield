@@ -37,7 +37,7 @@ const Payments = () => {
                 { id: 1, text: "Защита голоса в реальном времени", available: true },
                 { id: 2, text: "Работа с OBS Studio", available: true },
                 { id: 3, text: "Обработка нескольких источников звука", available: false },
-                { id: 4, text: "Офлайн-обработка файлов", available: false },
+                { id: 4, text: "Свои слова и звуки", available: true },
                 { id: 5, text: "Статистика срабатываний", available: false },
             ],
             buttonText: "Скачать бесплатно",
@@ -62,7 +62,7 @@ const Payments = () => {
                 { id: 1, text: "Защита голоса в реальном времени", available: true },
                 { id: 2, text: "Работа с OBS Studio", available: true },
                 { id: 3, text: "Обработка нескольких источников звука", available: true },
-                { id: 4, text: "Офлайн-обработка файлов (до 3 в месяц)", available: true },
+                { id: 4, text: "Свои слова и звуки", available: true },
                 { id: 5, text: "Статистика срабатываний", available: true },
             ],
             buttonText: "Оформить подписку",
@@ -81,8 +81,7 @@ const Payments = () => {
             description: "Для профессионалов и студий",
             features: [
                 { id: 1, text: "Всё из тарифа Стандарт", available: true },
-                { id: 2, text: "Безлимитная офлайн-обработка файлов", available: true },
-                { id: 3, text: "Приоритетная поддержка", available: true },
+                { id: 2, text: "Приоритетная поддержка", available: true },
             ],
             buttonText: "Оформить подписку",
             buttonAction: () => {

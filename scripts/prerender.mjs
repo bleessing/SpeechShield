@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import {head, paths, render} from '../dist-ssr/entry-server.js';
 
-const FILES = {'/': 'src/pages/home/Home.tsx', '/zapretki-tvicha': 'src/pages/zapretki-tvicha/ZapretkiTvicha.tsx', '/instrukciya': 'src/pages/instrukciya/Instrukciya.tsx', '/oferta': 'src/pages/oferta/Oferta.tsx', '/privacy': 'src/pages/privacy/Privacy.tsx'};
+const FILES = {'/': 'src/pages/home/Home.tsx', '/zapretki-tvicha': 'src/pages/zapretki-tvicha/ZapretkiTvicha.tsx', '/instrukciya': 'src/pages/instrukciya/Instrukciya.tsx', '/mikrofon-obs': 'src/pages/mikrofon-obs/MikrofonObs.tsx', '/zvuk-cenzury': 'src/pages/zvuk-cenzury/ZvukCenzury.tsx', '/oferta': 'src/pages/oferta/Oferta.tsx', '/privacy': 'src/pages/privacy/Privacy.tsx'};
 const manifest = JSON.parse(fs.readFileSync('dist/.vite/manifest.json', 'utf8'));
 const template = fs.readFileSync('dist/index.html', 'utf8');
 

@@ -9,15 +9,18 @@
 }
 .section_wrapper{
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 400px;
+    gap: 10px 40px;
+    width: 100%;
     align-items: center;
 }
 .rightSide {
-    position: absolute;
-    top:20px;
+    width: 100%;
     display: flex;
-    right: 25%;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
 }
 .additional{
     width: 100%;
@@ -49,8 +52,9 @@
 }
 .menu_list{
     display: flex;
-    justify-content: space-between;
-    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 40px;
 }
 .list_item{
     font-family: "Jura", sans-serif;

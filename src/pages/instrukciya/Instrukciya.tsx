@@ -60,7 +60,7 @@ const ObsServer = () => (
         <div className={styles.obs} role="img"
              aria-label="Схема: в меню «Сервис» пункт «Настройки сервера WebSocket», в окне стоит галочка «Включить сервер WebSocket»">
             <div className={styles.obs_menu}>
-                <span>Файл</span><span>Правка</span><span>Вид</span><b>Сервис</b><span>Справка</span>
+                <span>Файл</span><span>Редактирование</span><span>Вид</span><b>Сервис</b><span>Справка</span>
             </div>
             <div className={styles.obs_drop}>Настройки сервера WebSocket</div>
             <div className={styles.obs_window}>
@@ -292,7 +292,7 @@ const Instrukciya = () => {
                     <h2 className={styles.h2}>Чем закрывать мат</h2>
                     <p>
                         Внизу главного экрана выберите, что зрители услышат вместо слова: тишину, «бип», мяуканье
-                        или свой звук в&nbsp;формате WAV. Нажмите на&nbsp;вариант, чтобы его послушать.
+                        или свой звук в&nbsp;формате WAV: <Link className={styles.inline_link} to="/zvuk-cenzury">готовые можно скачать у&nbsp;нас</Link>. Нажмите на&nbsp;вариант, чтобы его послушать.
                     </p>
                     <Shot name="zvuk" alt="Выбор звука: тишина, бип, мяу, кря, пружина, каждый раз разный, свой звук"/>
                 </section>

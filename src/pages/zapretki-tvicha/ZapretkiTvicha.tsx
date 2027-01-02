@@ -1,6 +1,7 @@
 import {Link} from 'react-router-dom';
 import Header from '../../components/header/Header.tsx';
 import Footer from '../../components/footer/Footer.tsx';
+import {SendToPc} from '../../components/cta/Cta.tsx';
 import {useSeo} from '../../seo/useSeo.ts';
 import {useScrollGoals} from '../../hooks/useScrollGoals.ts';
 import {sendGoal} from '../../utils/metrika.ts';
@@ -32,6 +33,7 @@ const Download = ({text}: { text: string }) => (
     <section className={styles.cta_section}>
         <p>{text}</p>
         <button className={styles.cta_button} onClick={handleDownload}>Скачать SpeechShield бесплатно</button>
+        <SendToPc page="zapretki"/>
         <p className={styles.cta_sub}>Windows 10 и 11, 20 часов в месяц бесплатно</p>
     </section>
 );
@@ -154,7 +156,8 @@ const ZapretkiTvicha = () => {
                         <li><strong>Поставьте фильтр речи.</strong> SpeechShield распознаёт слова с&nbsp;микрофона и&nbsp;глушит запретки. Для этого эфир отстаёт примерно на&nbsp;3&nbsp;секунды. Как и&nbsp;любое распознавание речи, программа иногда ошибается, поэтому стопроцентной защиты не&nbsp;обещаем.</li>
                         <li><strong>Сохраняйте записи стримов.</strong> Если слово послышалось модераторам, запись поможет в&nbsp;апелляции.</li>
                     </ul>
-                    <p>Как всё подключить, показано в&nbsp;<Link to="/instrukciya">инструкции</Link>.</p>
+                    <p>Как всё подключить, показано в&nbsp;<Link to="/instrukciya">инструкции</Link>. Полезно ещё <Link to="/mikrofon-obs">настроить микрофон в&nbsp;OBS</Link>{' '}
+                        и&nbsp;выбрать <Link to="/zvuk-cenzury">звук, которым закрывать мат</Link>.</p>
                 </section>
 
                 <section id="faq">
