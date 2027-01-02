@@ -257,7 +257,7 @@ const Instrukciya = () => {
                     <p>
                         SpeechShield может закрывать мат друзей в&nbsp;Discord, в&nbsp;видео из&nbsp;браузера
                         и&nbsp;в&nbsp;голосовом чате игры. Вы&nbsp;слышите всё как обычно, а&nbsp;зрителям уходит чистый звук.
-                        Нужны тариф Стандарт или Pro и&nbsp;Windows&nbsp;11.
+                        Нужны тариф Стандарт или Про и&nbsp;Windows&nbsp;11.
                     </p>
                     <Steps items={[
                         ['Включите звук в нужной программе', 'Например, зайдите в голосовой канал Discord. Так программа появится в списке.'],
@@ -310,7 +310,7 @@ const Instrukciya = () => {
                     <h2 className={styles.h2}>Тарифы и ключ</h2>
                     <div className={styles.plans_grid}>
                         <div className={styles.plan_card}>
-                            <div className={styles.plan_name}>Free</div>
+                            <div className={styles.plan_name}>Бесплатный</div>
                             <div className={styles.plan_price}>0 ₽</div>
                             <ul className={styles.plan_features}>
                                 <li>Ваш голос</li><li>Связь с OBS</li><li>Свои слова и звуки</li><li>20 часов в месяц</li>
@@ -320,11 +320,11 @@ const Instrukciya = () => {
                             <div className={styles.plan_name}>Стандарт</div>
                             <div className={styles.plan_price}>299 ₽<span>/мес</span></div>
                             <ul className={styles.plan_features}>
-                                <li>Всё из Free без лимита часов</li><li>Звук игры и Discord</li><li>История стримов</li>
+                                <li>Всё из Бесплатного без лимита часов</li><li>Звук игры и Discord</li><li>История стримов</li>
                             </ul>
                         </div>
                         <div className={styles.plan_card}>
-                            <div className={styles.plan_name}>Pro</div>
+                            <div className={styles.plan_name}>Про</div>
                             <div className={styles.plan_price}>499 ₽<span>/мес</span></div>
                             <ul className={styles.plan_features}>
                                 <li>Всё из Стандарта</li><li>Быстрая поддержка</li>

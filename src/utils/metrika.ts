@@ -5,6 +5,9 @@ declare global {
     }
 }
 
+/** Редакция текстов /soglasie: сервер хранит её вместе с заявкой и платежом. */
+export const CONSENT_VERSION = '2027-01-02';
+
 export const YM_ID = 102179873;
 
 export const sendGoal = (target: string) => {

@@ -2,7 +2,7 @@ import styles from './Feedback.module.css'
 import {useState} from "react";
 import {Link} from 'react-router-dom';
 import {type SubmitHandler, useForm} from "react-hook-form";
-import {sendGoal} from '../../utils/metrika.ts';
+import {CONSENT_VERSION, sendGoal} from '../../utils/metrika.ts';
 
 type Inputs = {
     email: string
@@ -37,6 +37,7 @@ const Feedback = () => {
                     email: data.email.trim(),
                     telegram: data.telegram.trim(),
                     wishes: data.wishes.trim(),
+                    consent_version: CONSENT_VERSION,
                 }),
             })
             if (!response.ok) {

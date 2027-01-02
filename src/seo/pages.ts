@@ -40,9 +40,9 @@ export const PAGES: Record<string, PageSeo> = {
                 "applicationCategory": "MultimediaApplication",
                 "operatingSystem": "Windows",
                 "offers": [
-                    {"@type": "Offer", "price": "0", "priceCurrency": "RUB", "name": "Free", "description": "20 часов в месяц"},
+                    {"@type": "Offer", "price": "0", "priceCurrency": "RUB", "name": "Бесплатный", "description": "20 часов в месяц"},
                     {"@type": "Offer", "price": "299", "priceCurrency": "RUB", "name": "Стандарт", "description": "Для активных стримеров"},
-                    {"@type": "Offer", "price": "499", "priceCurrency": "RUB", "name": "Pro", "description": "Для профессионалов и студий"}
+                    {"@type": "Offer", "price": "499", "priceCurrency": "RUB", "name": "Про", "description": "Для профессионалов и студий"}
                 ]
             },
             faq(HOME_FAQ),

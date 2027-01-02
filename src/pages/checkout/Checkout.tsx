@@ -4,7 +4,7 @@ import {Link, useSearchParams} from 'react-router-dom';
 import styles from './Checkout.module.css';
 import ok from '../../assets/icons/Group.svg';
 import Header from "../../components/header/Header.tsx";
-import {sendGoal} from '../../utils/metrika.ts';
+import {CONSENT_VERSION, sendGoal} from '../../utils/metrika.ts';
 import {useNoindex} from '../../utils/seo.ts';
 
 interface PlanData {
@@ -28,7 +28,7 @@ const plans: Record<string, PlanData> = {
         ],
     },
     pro: {
-        name: 'Pro',
+        name: 'Про',
         monthlyPrice: 499,
         annualPrice: 3990,
         features: [
@@ -72,7 +72,8 @@ const Checkout = () => {
                 body: JSON.stringify({
                     plan_type: planKey,
                     billing_period: isAnnual ? 'annual' : 'monthly',
-                    email
+                    email,
+                    consent_version: CONSENT_VERSION
                 })
             });
 
@@ -140,7 +141,7 @@ const Checkout = () => {
                 {/* Payment form */}
                 <div className={styles.form}>
                     <label className={styles.label}>
-                        Email
+                        Электронная почта
                         <input
                             type="email"
                             className={`${styles.input} ym-disable-keys`}
@@ -186,14 +187,14 @@ const Checkout = () => {
                     </button>
 
                     <p className={styles.hint}>
-                        После оплаты лицензионный ключ будет отправлен на указанный email.{' '}
+                        После оплаты лицензионный ключ будет отправлен на указанную почту.{' '}
                         <Link to="/privacy" target="_blank">Политика конфиденциальности</Link>
                     </p>
                 </div>
             </main>
 
             <footer className={styles.footer}>
-                &copy; 2026 SpeechShield. Все права защищены.
+                &copy; 2027 SpeechShield. Все права защищены.
             </footer>
         </div>
     );

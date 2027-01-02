@@ -8,7 +8,7 @@ import {useNoindex} from '../../utils/seo.ts';
 
 const planNames: Record<string, string> = {
     standard: 'Стандарт',
-    pro: 'Pro',
+    pro: 'Про',
 };
 
 const POLL_INTERVAL = 5000;

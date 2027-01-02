@@ -29,7 +29,7 @@ const Payments = () => {
     const plans: Plan[] = [
         {
             id: 1,
-            name: "Free",
+            name: "Бесплатный",
             price: 0,
             period: "20 часов / месяц",
             description: "Попробовать перед покупкой",
@@ -73,7 +73,7 @@ const Payments = () => {
         },
         {
             id: 3,
-            name: "Pro",
+            name: "Про",
             price: 499,
             period: "месяц",
             annualPrice: 3990,
