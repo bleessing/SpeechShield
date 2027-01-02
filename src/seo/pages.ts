@@ -1,4 +1,5 @@
 import {HOME_FAQ} from '../components/faq/homeFaq.ts';
+import {GUIDE_FAQ} from '../pages/instrukciya/faq.ts';
 import {FAQ, SPORNYE} from '../pages/zapretki-tvicha/faq.ts';
 
 export const SITE = 'https://speechshield.ru';
@@ -46,67 +47,27 @@ export const PAGES: Record<string, PageSeo> = {
         ],
     },
     '/instrukciya': {
-        title: 'Инструкция SpeechShield: как установить и настроить — просто и по шагам',
-        description: 'Простая пошаговая инструкция SpeechShield: как скачать, включить цензуру микрофона за 3 минуты и подключить OBS. Программа сама настроит задержку видео.',
+        title: 'Инструкция SpeechShield: как убрать мат на стриме в OBS',
+        description: 'Инструкция с картинками: как установить SpeechShield, подключить OBS и микрофон, закрывать мат в Discord и добавлять свои слова.',
         type: 'article',
         schemas: [
             {
-                "@context": "https://schema.org",
-                "@type": "HowTo",
-                "name": "Как установить и настроить SpeechShield",
-                "description": "Простая инструкция: установка, цензура микрофона и подключение к OBS.",
-                "totalTime": "PT10M",
-                "tool": [
-                    {"@type": "HowToTool", "name": "SpeechShield"},
-                    {"@type": "HowToTool", "name": "OBS Studio"},
-                    {"@type": "HowToTool", "name": "Виртуальный аудиокабель (VB-CABLE / Voicemeeter)"}
-                ],
-                "step": [
-                    {"@type": "HowToStep", "name": "Установить и пройти мастер", "text": "Скачайте установщик с сайта и запустите его. При первом запуске мастер проверит кабель, поможет выбрать микрофон и подключить OBS."},
-                    {"@type": "HowToStep", "name": "Включить защиту", "text": "Выберите «Что чистим» и отметьте, есть ли камера. Нажмите большую кнопку «Включить защиту»."},
-                    {"@type": "HowToStep", "name": "Поставить виртуальный кабель", "text": "Для стрима через OBS установите бесплатный VB-CABLE или Voicemeeter — программа найдёт его сама."},
-                    {"@type": "HowToStep", "name": "Подключить OBS", "text": "Включите WebSocket в OBS и нажмите «Подключить OBS». Программа сама создаст источник чистого голоса, заглушит микрофон и выставит задержку видео на сцену."}
-                ]
+                '@context': 'https://schema.org', '@type': 'HowTo',
+                name: 'Как установить и настроить SpeechShield',
+                description: 'Установка, виртуальный микрофон, связь с OBS и включение защиты.',
+                image: `${SITE}/guide/zashchita.webp`,
+                tool: ['SpeechShield', 'OBS Studio', 'VB-CABLE'].map((name) => ({'@type': 'HowToTool', name})),
+                step: [
+                    ['install', 'Установить программу', 'Скачайте установщик с сайта и запустите его.'],
+                    ['cable', 'Поставить виртуальный микрофон', 'Установите бесплатный VB-CABLE от имени администратора и перезагрузите компьютер.'],
+                    ['obs', 'Включить связь в OBS', 'В OBS откройте «Сервис» → «Настройки сервера WebSocket» и поставьте галочку «Включить сервер WebSocket».'],
+                    ['setup', 'Пройти настройку', 'В разделе «Подключение» выберите OBS, микрофон и, если нужно, программы вроде Discord.'],
+                    ['start', 'Включить защиту', 'Нажмите «Включить защиту». Программа сама подключит чистый голос, выключит обычный микрофон и сдвинет картинку.'],
+                    ['check', 'Проверить перед эфиром', 'Запишите полминуты в OBS и послушайте: слова должны быть закрыты.'],
+                ].map(([id, name, text]) => ({'@type': 'HowToStep', name, text, url: `${SITE}/instrukciya#${id}`})),
             },
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "На каких системах работает SpeechShield?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "На Windows 10 и 11. При запуске программа просит разрешение Windows — это нужно для доступа к звуку."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Зачем нужна задержка и надо ли её настраивать вручную?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Программе нужно около 3 секунд, чтобы распознать слово и заглушить его, поэтому звук идёт с небольшой задержкой. Чтобы картинка совпала со звуком, нажмите «Подключить OBS» — SpeechShield сам добавит задержку видео на сцену, вручную считать ничего не нужно."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Нужен ли виртуальный кабель?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Только для стрима через OBS. Чтобы просто проверить цензуру микрофона, кабель не нужен. Подойдёт любой бесплатный — VB-CABLE или Voicemeeter."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Чем платные планы лучше бесплатного?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "Бесплатно — цензура микрофона до 20 часов в месяц. Платные планы убирают лимит часов, чистят весь звук ПК (игра, Discord) и обрабатывают готовые файлы."}
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Как активировать ключ?",
-                        "acceptedAnswer": {"@type": "Answer", "text": "В программе откройте «Лицензия → Активировать лицензию», вставьте ключ из письма и нажмите «Активировать»."}
-                    }
-                ]
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://speechshield.ru/"},
-                    {"@type": "ListItem", "position": 2, "name": "Инструкция", "item": "https://speechshield.ru/instrukciya"}
-                ]
-            }
+            faq(GUIDE_FAQ),
+            crumbs('Инструкция', '/instrukciya'),
         ],
     },
     '/zapretki-tvicha': {

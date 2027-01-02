@@ -61,7 +61,7 @@
     font-size: 22px;
     font-weight: 600;
     color: rgba(69, 59, 108, 1);
-    margin: 0 0 8px;
+    margin: 32px 0 8px;
 }
 
 /* Lead */
@@ -99,7 +99,8 @@
 
 .toc_list {
     margin: 0;
-    padding-left: 20px;
+    padding: 0;
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -127,6 +128,8 @@ section p {
 
 /* Шаги (нумерованный список) */
 .steps {
+    padding: 0;
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -212,100 +215,152 @@ section p {
 }
 
 .list li {
+    list-style: disc;
     line-height: 1.6;
 }
 
-/* Блок «что куда выбирать» */
-.io {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 24px 0;
+/* Снимки программы и схемы OBS */
+.shot {
+    margin: 20px 0 28px;
 }
 
-.io_item {
-    padding: 14px 18px;
-    border: 1px solid rgba(114, 73, 225, 0.12);
-    border-radius: 12px;
-    background: rgba(245, 242, 245, 0.5);
-    font-size: 15px;
-}
-
-.io_item b {
-    font-family: "Jura", sans-serif;
-    color: rgba(114, 73, 225, 1);
+.shot img {
     display: block;
-    margin-bottom: 2px;
-}
-
-/* Простой принцип работы — крупные пункты */
-.principle {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 24px 0;
-}
-
-.principle_item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
-    border-radius: 14px;
-    background: rgba(231, 229, 254, 0.35);
-    font-size: 16px;
-}
-
-.principle_icon {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: rgba(114, 73, 225, 0.12);
-    color: rgba(114, 73, 225, 1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.principle_icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-/* Таблица маршрутизации */
-.table_wrap {
-    overflow-x: auto;
-    margin: 24px 0;
-}
-
-.table {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
+    height: auto;
+    border: 1px solid rgba(114, 73, 225, 0.2);
+    border-radius: 16px;
 }
 
-.table th,
-.table td {
-    text-align: left;
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(114, 73, 225, 0.12);
-    vertical-align: top;
+.shot figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(100, 85, 150, 1);
 }
 
-.table th {
-    font-family: "Jura", sans-serif;
-    font-weight: 600;
-    color: rgba(69, 59, 108, 1);
-    background: rgba(231, 229, 254, 0.4);
+.obs {
+    padding: 16px;
+    border-radius: 16px;
+    background: #23242b;
+    color: #e6e6ee;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
-.table td code {
-    background: rgba(69, 59, 108, 0.07);
-    padding: 2px 8px;
+.obs_menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.obs_menu b,
+.obs_drop {
+    padding: 2px 10px;
     border-radius: 6px;
+    background: rgba(124, 86, 227, 1);
+    color: white;
+    font-weight: 500;
+}
+
+.obs_drop {
+    width: fit-content;
+    margin: 8px 0 16px;
+    padding: 8px 12px;
+}
+
+.obs_window {
+    max-width: 440px;
+    padding: 16px;
+    border: 1px solid #454754;
+    border-radius: 10px;
+    background: #2f3039;
+}
+
+.obs_title {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.obs_check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border: 2px solid rgba(158, 128, 240, 1);
+    border-radius: 8px;
+}
+
+.obs_check i {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: rgba(124, 86, 227, 1);
+    font-style: normal;
+    line-height: 20px;
+    text-align: center;
+}
+
+.obs_field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: #b4b5c4;
+}
+
+.obs_field em {
+    width: 45%;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #23242b;
+    font-style: normal;
+}
+
+.obs_buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.obs_buttons > * {
+    padding: 5px 14px;
+    border-radius: 6px;
+    background: #454754;
+    font-weight: 400;
+}
+
+.obs_buttons b {
+    background: rgba(124, 86, 227, 1);
+}
+
+.obs_channel {
+    padding: 10px 0;
+    border-top: 1px solid #3b3d49;
+}
+
+.obs_level {
+    height: 8px;
+    margin: 8px 0 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #36b36a 0 55%, #3b3d49 55%);
+}
+
+.obs_channel small {
     font-size: 13px;
-    white-space: nowrap;
+    color: #b4b5c4;
+}
+
+.obs_channel[data-on="false"] span {
+    color: #ff9c9c;
+}
+
+.obs_channel[data-on="false"] .obs_level {
+    background: #3b3d49;
 }
 
 /* Тарифы */
@@ -374,6 +429,10 @@ section p {
 
 .plan_features li[data-off="true"] {
     color: rgba(69, 59, 108, 0.45);
+}
+
+.after_plans {
+    margin-top: 24px;
 }
 
 /* FAQ */
@@ -492,10 +551,6 @@ section p {
 
     .toc {
         padding: 16px 20px;
-    }
-
-    .toc_list {
-        padding-left: 16px;
     }
 
     .plans_grid {
