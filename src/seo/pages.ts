@@ -129,6 +129,7 @@ export const PAGES: Record<string, PageSeo> = {
     },
     '/oferta': {title: 'Публичная оферта | SpeechShield', description: 'Условия использования и оплаты SpeechShield.'},
     '/privacy': {title: 'Политика конфиденциальности | SpeechShield', description: 'Какие данные обрабатывает SpeechShield и как их защищает.'},
+    '/soglasie': {title: 'Согласие на обработку персональных данных | SpeechShield', description: 'Какие данные вы разрешаете обрабатывать SpeechShield, зачем и как отозвать согласие.', noindex: true},
 };
 
 /** Оплата и несуществующие адреса: в поиске не нужны */

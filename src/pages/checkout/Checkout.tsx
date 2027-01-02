@@ -170,8 +170,8 @@ const Checkout = () => {
                             onChange={(e) => setPrivacyChecked(e.target.checked)}
                         />
                         <span>
-                            Я согласен с{' '}
-                            <Link to="/privacy" target="_blank">Политикой конфиденциальности</Link>
+                            Даю{' '}
+                            <Link to="/soglasie#oplata" target="_blank">согласие на обработку персональных данных</Link>
                         </span>
                     </label>
 
@@ -186,7 +186,8 @@ const Checkout = () => {
                     </button>
 
                     <p className={styles.hint}>
-                        После оплаты лицензионный ключ будет отправлен на указанный email
+                        После оплаты лицензионный ключ будет отправлен на указанный email.{' '}
+                        <Link to="/privacy" target="_blank">Политика конфиденциальности</Link>
                     </p>
                 </div>
             </main>

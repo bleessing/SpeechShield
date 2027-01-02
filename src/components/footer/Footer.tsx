@@ -3,6 +3,7 @@ import styles from './Footer.module.css';
 import logo from '../../assets/svg_icons/logo (2).svg'
 import fsi from '../../assets/svg_icons/image.svg';
 import utp from '../../assets/svg_icons/platforma-utp.png';
+import {askCookiesAgain} from '../../utils/metrika.ts';
 import useCheckMobileScreen from "../../hooks/useCheckMobile.ts";
 
 const Footer = () => {
@@ -110,7 +111,10 @@ const Footer = () => {
                         </div>
 
                 </div>}
-<p className={styles.additional}>© 2027 SpeechShield. Все права защищены.</p>
+                <p className={styles.additional}>
+                    © 2027 SpeechShield. Все права защищены.{' '}
+                    <button className={styles.cookie_button} onClick={askCookiesAgain}>Настройки cookie</button>
+                </p>
             </div>
         </div>
     );

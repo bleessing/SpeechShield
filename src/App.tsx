@@ -2,10 +2,12 @@ import './App.css'
 import {Routes, Route, useLocation} from 'react-router-dom';
 import {lazy, Suspense, useEffect} from 'react';
 import Home from './pages/home/Home.tsx';
+import Cookie from './components/cookie/Cookie.tsx';
 
 // Тяжёлые текстовые страницы грузим отдельными чанками — они не нужны посетителю главной
 const Oferta = lazy(() => import('./pages/oferta/Oferta.tsx'));
 const Privacy = lazy(() => import('./pages/privacy/Privacy.tsx'));
+const Soglasie = lazy(() => import('./pages/soglasie/Soglasie.tsx'));
 const Checkout = lazy(() => import('./pages/checkout/Checkout.tsx'));
 const CheckoutSuccess = lazy(() => import('./pages/checkout/CheckoutSuccess.tsx'));
 const ZapretkiTvicha = lazy(() => import('./pages/zapretki-tvicha/ZapretkiTvicha.tsx'));
@@ -43,6 +45,7 @@ function App() {
                     <Route path="/" element={<Home/>}/>
                     <Route path="/oferta" element={<Oferta/>}/>
                     <Route path="/privacy" element={<Privacy/>}/>
+                    <Route path="/soglasie" element={<Soglasie/>}/>
                     <Route path="/checkout" element={<Checkout/>}/>
                     <Route path="/checkout/success" element={<CheckoutSuccess/>}/>
                     <Route path="/zapretki-tvicha" element={<ZapretkiTvicha/>}/>
@@ -52,6 +55,7 @@ function App() {
                     <Route path="*" element={<NotFound/>}/>
                 </Routes>
             </Suspense>
+            <Cookie/>
         </>
     )
 }

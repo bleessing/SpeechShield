@@ -1,5 +1,6 @@
 import styles from './Feedback.module.css'
 import {useState} from "react";
+import {Link} from 'react-router-dom';
 import {type SubmitHandler, useForm} from "react-hook-form";
 import {sendGoal} from '../../utils/metrika.ts';
 
@@ -7,6 +8,7 @@ type Inputs = {
     email: string
     telegram: string
     wishes: string
+    consent: boolean
     website: string // honeypot — люди это поле не видят и не заполняют
 }
 
@@ -84,6 +86,17 @@ const Feedback = () => {
                         })}
                     />
                     {errors.wishes && <p className={styles.field_error}>{errors.wishes.message}</p>}
+
+                    <label className={styles.consent}>
+                        <input type="checkbox" {...register('consent', {required: 'Без согласия мы не можем принять сообщение'})}/>
+                        <span>
+                            Даю <Link to="/soglasie#pozhelaniya" target="_blank">согласие на обработку персональных данных</Link>
+                        </span>
+                    </label>
+                    {errors.consent && <p className={styles.field_error}>{errors.consent.message}</p>}
+                    <p className={styles.policy}>
+                        Как мы храним данные: <Link to="/privacy" target="_blank">политика конфиденциальности</Link>
+                    </p>
 
                     {/* honeypot: скрыт от людей, боты заполняют */}
                     <input

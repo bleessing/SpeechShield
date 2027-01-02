@@ -163,3 +163,11 @@
         height: 64px;
     }
 }
+.cookie_button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
