@@ -26,19 +26,18 @@ export const SendToPc = ({page}: { page: string }) => {
     return <button className={styles.send_button} onClick={send}>{text}</button>;
 };
 
+/** Обычная ссылка, а не кнопка: скачивает и до загрузки скриптов. */
+export const DownloadLink = ({page, className}: { page: string; className: string }) => (
+    <a className={className} href="https://api.speechshield.ru/downloads/file" download rel="nofollow"
+       onClick={() => sendGoal(`${page}_cta_download`)}>Скачать SpeechShield бесплатно</a>
+);
+
 const Cta = ({page, title, text}: { page: string; title: string; text: string }) => {
-    const download = () => {
-        sendGoal(`${page}_cta_download`);
-        const link = document.createElement('a');
-        link.href = 'https://api.speechshield.ru/downloads/file';
-        link.download = '';
-        link.click();
-    };
     return (
         <section className={styles.cta_section}>
             <h2 className={styles.h2}>{title}</h2>
             <p>{text}</p>
-            <button className={styles.cta_button_large} onClick={download}>Скачать SpeechShield бесплатно</button>
+            <DownloadLink page={page} className={styles.cta_button_large}/>
             <SendToPc page={page}/>
             <p className={styles.cta_sub}>Windows 10 и 11, 20 часов в месяц бесплатно</p>
         </section>

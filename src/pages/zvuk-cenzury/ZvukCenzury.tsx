@@ -41,7 +41,7 @@ const Player = () => {
                         {['mp3', 'wav'].map((type) => (
                             <a key={type} href={`/zvuki/${file}.${type}`} download={`${file}.${type}`}
                                aria-label={`Скачать ${name} в ${type.toUpperCase()}`}
-                               onClick={() => sendGoal('zvuki_download')}>{type.toUpperCase()}</a>
+                               onClick={() => sendGoal('zvuki_file')}>{type.toUpperCase()}</a>
                         ))}
                     </div>
                 </li>

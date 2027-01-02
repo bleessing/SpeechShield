@@ -490,6 +490,8 @@ section p {
 }
 
 .cta_button_large {
+    display: inline-block;
+    text-decoration: none;
     background: linear-gradient(97.99deg, #7C56E3 12.72%, #42209E 100%);
     color: white;
     border: none;
@@ -570,6 +572,8 @@ section p {
     }
 
     .cta_button_large {
+    display: inline-block;
+    text-decoration: none;
         padding: 16px 24px;
         font-size: 16px;
     }

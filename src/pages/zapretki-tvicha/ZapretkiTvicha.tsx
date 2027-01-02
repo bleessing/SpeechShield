@@ -1,7 +1,7 @@
 import {Link} from 'react-router-dom';
 import Header from '../../components/header/Header.tsx';
 import Footer from '../../components/footer/Footer.tsx';
-import {SendToPc} from '../../components/cta/Cta.tsx';
+import {DownloadLink, SendToPc} from '../../components/cta/Cta.tsx';
 import {useSeo} from '../../seo/useSeo.ts';
 import {useScrollGoals} from '../../hooks/useScrollGoals.ts';
 import {sendGoal} from '../../utils/metrika.ts';
@@ -9,14 +9,6 @@ import {CASES, FAQ, SPORNYE} from './faq.ts';
 import {type Level, LEVELS, WORDS} from './words.ts';
 import WordChecker from './WordChecker.tsx';
 import styles from './ZapretkiTvicha.module.css';
-
-const handleDownload = () => {
-    sendGoal('zapretki_cta_download');
-    const link = document.createElement('a');
-    link.href = 'https://api.speechshield.ru/downloads/file';
-    link.download = '';
-    link.click();
-};
 
 const groups = (level: Level) => {
     const words = WORDS.filter((w) => w.level === level);
@@ -32,7 +24,7 @@ const ENFORCEMENTS = 'https://help.twitch.tv/s/article/about-account-suspensions
 const Download = ({text}: { text: string }) => (
     <section className={styles.cta_section}>
         <p>{text}</p>
-        <button className={styles.cta_button} onClick={handleDownload}>Скачать SpeechShield бесплатно</button>
+        <DownloadLink page="zapretki" className={styles.cta_button}/>
         <SendToPc page="zapretki"/>
         <p className={styles.cta_sub}>Windows 10 и 11, 20 часов в месяц бесплатно</p>
     </section>

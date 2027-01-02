@@ -128,6 +128,8 @@ section p {
 }
 
 .cta_button {
+    display: inline-block;
+    text-decoration: none;
     background: linear-gradient(135deg, rgba(69, 59, 108, 1), rgba(100, 85, 150, 1));
     color: white;
     border: none;
